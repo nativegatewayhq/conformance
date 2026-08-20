@@ -1,0 +1,11 @@
+name: Plan policy
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f plans/README.md && test -f plans/TEMPLATE.md
